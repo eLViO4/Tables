@@ -8,7 +8,7 @@
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #1891d0;
+            background-color: #1991d0;
             color: white;
             margin: 0;
             padding-bottom: 40px;
@@ -17,13 +17,14 @@
         h1 {
             text-align: center;
             color: white;
+            font-size: 45px;
             text-transform: uppercase;
             margin-bottom: 30px;
             text-shadow: 0 0 10px rgba(0, 145, 210, 0.5);
         }
 
         h2 {
-            color: white;
+            color: #005b8f;
             text-transform: uppercase;
             margin-top: 0;
             margin-bottom: 15px;
@@ -158,7 +159,36 @@
         .country {
             color: black;
         }
+        .page-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            text-transform: uppercase;
+            font-size: 45px;
+            font-weight: bold;
+            margin-bottom: 30px;
+            padding: 0 15px;
+            text-align: center;
+        }
 
+        .page-header img {
+            height: 100px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        @media (max-width: 600px) {
+            .page-header {
+                flex-direction: column;
+                font-size: 1.7em;
+                gap: 10px;
+            }
+
+            .page-header img {
+                height: 100px;
+            }
+        }
         @media (max-width: 900px) {
             .content-wrapper {
                 flex-direction: column;
@@ -174,8 +204,11 @@
 <nav class="navbar-custom">
     <a href="../../../index.html" class="nav-link">HOME</a>
 </nav>
-<h1>Australian Open Champions</h1>
-
+<header class="page-header">
+    <img src="images/AustralianOpenWhite.png" alt="Logo">
+    <span>Australian Open</span>
+</header>
+<br><br>
 <div class="content-wrapper">
     <div class="winners-list">
         <h2>All Winners</h2>
@@ -183,10 +216,16 @@
             <li>Novak Djokovic <span>10</span></li>
             <li class="divider"></li>
             <li>Roger Federer <span>6</span></li>
+            <li>Roy Emerson <span>6</span></li>
             <li class="divider"></li>
             <li>Andre Agassi <span>4</span></li>
+            <li>Ken Rosewall <span>4</span></li>
+            <li>Jack Crawford <span>4</span></li>
             <li class="divider"></li>
             <li>Mats Wilander <span>3</span></li>
+            <li>Rod Laver <span>3</span></li>
+            <li>Adrian Quist <span>3</span></li>
+            <li>James Anderson <span>3</span></li>
             <li class="divider"></li>
             <li>Jannik Sinner <span>2</span></li>
             <li>Rafael Nadal <span>2</span></li>
@@ -198,11 +237,16 @@
             <li>Johan Kriek <span>2</span></li>
             <li>Guillermo Vilas <span>2</span></li>
             <li>John Newcombe <span>2</span></li>
-            <li>Ken Rosewall <span>2</span></li>
+            <li>Ashley Cooper <span>2</span></li>
+            <li>Frank Sedgman <span>2</span></li>
+            <li>John Bromwich <span>2</span></li>
+            <li>Gerald Patterson <span>2</span></li>
+            <li>Pat O'Hara Wood <span>2</span></li>
+            <li>Anthony Wilding <span>2</span></li>
+            <li>Rodney Heath <span>2</span></li>
             <li class="divider"></li>
             <li>Carlos Alcaraz <span>1</span></li>
             <li>Stan Wawrinka <span>1</span></li>
-            <li>Marat Safin <span>1</span></li>
             <li>Thomas Johansson <span>1</span></li>
             <li>Yevgeny Kafelnikov <span>1</span></li>
             <li>Petr Korda <span>1</span></li>
@@ -212,7 +256,28 @@
             <li>Mark Edmondson <span>1</span></li>
             <li>Jimmy Connors <span>1</span></li>
             <li>Arthur Ashe <span>1</span></li>
-            <li>Rod Laver <span>1</span></li>
+            <li>William Bowrey <span>1</span></li>
+            <li>Alex Olmedo <span>1</span></li>
+            <li>Lew Hoad <span>1</span></li>
+            <li>Mervyn Rose <span>1</span></li>
+            <li>Ken McGregor <span>1</span></li>
+            <li>Dick Savitt <span>1</span></li>
+            <li>Dinny Pails <span>1</span></li>
+            <li>Don Budge <span>1</span></li>
+            <li>Vivian McGrath <span>1</span></li>
+            <li>Fred Perry <span>1</span></li>
+            <li>Edgar Moon <span>1</span></li>
+            <li>Colin Gregory <span>1</span></li>
+            <li>Jean Borotra <span>1</span></li>
+            <li>John Hawkes <span>1</span></li>
+            <li>Rhys Gemmell <span>1</span></li>
+            <li>Algernon Kingscote <span>1</span></li>
+            <li>Gordon Lowe <span>1</span></li>
+            <li>Arthur O'Hara Wood <span>1</span></li>
+            <li>Ernie Parker <span>1</span></li>
+            <li>Norman Brookes <span>1</span></li>
+            <li>Horace Rice <span>1</span></li>
+            <li>Fred Alexander <span>1</span></li>
         </ul>
     </div>
 
@@ -284,6 +349,62 @@
             <tr><td class="year">1971</td><td class="winner">Ken Rosewall</td><td class="country">Australia</td></tr>
             <tr><td class="year">1970</td><td class="winner">Arthur Ashe</td><td class="country">United States</td></tr>
             <tr><td class="year">1969</td><td class="winner">Rod Laver</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1968</td><td class="winner">William Bowrey</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1967</td><td class="winner">Roy Emerson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1966</td><td class="winner">Roy Emerson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1965</td><td class="winner">Roy Emerson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1964</td><td class="winner">Roy Emerson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1963</td><td class="winner">Roy Emerson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1962</td><td class="winner">Rod Laver</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1961</td><td class="winner">Roy Emerson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1960</td><td class="winner">Rod Laver</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1959</td><td class="winner">Alex Olmedo</td><td class="country">United States</td></tr>
+            <tr><td class="year">1958</td><td class="winner">Ashley Cooper</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1957</td><td class="winner">Ashley Cooper</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1956</td><td class="winner">Lew Hoad</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1955</td><td class="winner">Ken Rosewall</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1954</td><td class="winner">Mervyn Rose</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1953</td><td class="winner">Ken Rosewall</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1952</td><td class="winner">Ken McGregor</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1951</td><td class="winner">Dick Savitt</td><td class="country">United States</td></tr>
+            <tr><td class="year">1950</td><td class="winner">Frank Sedgman</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1949</td><td class="winner">Frank Sedgman</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1948</td><td class="winner">Adrian Quist</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1947</td><td class="winner">Dinny Pails</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1946</td><td class="winner">John Bromwich</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1940</td><td class="winner">Adrian Quist</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1939</td><td class="winner">John Bromwich</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1938</td><td class="winner">Don Budge</td><td class="country">United States</td></tr>
+            <tr><td class="year">1937</td><td class="winner">Vivian McGrath</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1936</td><td class="winner">Adrian Quist</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1935</td><td class="winner">Jack Crawford</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1934</td><td class="winner">Fred Perry</td><td class="country">United Kingdom</td></tr>
+            <tr><td class="year">1933</td><td class="winner">Jack Crawford</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1932</td><td class="winner">Jack Crawford</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1931</td><td class="winner">Jack Crawford</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1930</td><td class="winner">Edgar Moon</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1929</td><td class="winner">Colin Gregory</td><td class="country">United Kingdom</td></tr>
+            <tr><td class="year">1928</td><td class="winner">Jean Borotra</td><td class="country">France</td></tr>
+            <tr><td class="year">1927</td><td class="winner">Gerald Patterson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1926</td><td class="winner">John Hawkes</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1925</td><td class="winner">James Anderson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1924</td><td class="winner">James Anderson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1923</td><td class="winner">Pat O'Hara Wood</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1922</td><td class="winner">James Anderson</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1921</td><td class="winner">Rhys Gemmell</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1920</td><td class="winner">Pat O'Hara Wood</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1919</td><td class="winner">Algernon Kingscote</td><td class="country">United Kingdom</td></tr>
+            <tr><td class="year">1915</td><td class="winner">Gordon Lowe</td><td class="country">United Kingdom</td></tr>
+            <tr><td class="year">1914</td><td class="winner">Arthur O'Hara Wood</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1913</td><td class="winner">Ernie Parker</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1912</td><td class="winner">James Cecil Parke</td><td class="country">United Kingdom</td></tr>
+            <tr><td class="year">1911</td><td class="winner">Norman Brookes</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1910</td><td class="winner">Rodney Heath</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1909</td><td class="winner">Anthony Wilding</td><td class="country">New Zealand</td></tr>
+            <tr><td class="year">1908</td><td class="winner">Fred Alexander</td><td class="country">United States</td></tr>
+            <tr><td class="year">1907</td><td class="winner">Horace Rice</td><td class="country">Australia</td></tr>
+            <tr><td class="year">1906</td><td class="winner">Anthony Wilding</td><td class="country">New Zealand</td></tr>
+            <tr><td class="year">1905</td><td class="winner">Rodney Heath</td><td class="country">Australia</td></tr>
             </tbody>
         </table>
     </div>
