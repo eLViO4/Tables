@@ -209,7 +209,7 @@ footer {
 
 .uecl-dropdown .dropdown-item:hover {
     background: var(--uecl-green);
-    color: #000000;
+    color: white;
 }
 
 .navbar-toggler {
