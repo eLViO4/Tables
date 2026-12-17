@@ -1,0 +1,11 @@
+{
+  "homeLink": "../../../index.html",
+  "homeText": "Home",
+  "dropdownTitle": "Seasons",
+  "seasons": [
+    "2012",
+    "2016",
+    "2020",
+    "2024"
+  ]
+}
