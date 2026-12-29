@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сетка блоков</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: white;
+            --text: #020601;
+            --accent: #db7c0e;
+            --border: white;
+            --shadow: rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', Arial, sans-serif;
+            color: var(--text);
+            background-color: #3a2416;
+            background-image: url("images/wood.webp");
+            background-repeat: repeat;
+            background-size: 700px;
+            background-position: top left;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar-custom {
+            background: linear-gradient(135deg, #060300 0%, #7c430a 100%);
+            backdrop-filter: blur(10px);
+            height: 68px;
+            margin-bottom: 30px;
+            font-size: 30px;
+            border-bottom: 3px solid #db7c0e;
+            border-radius: 0;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            z-index: 100;
+        }
+
+        .navbar-custom .nav-link {
+            color: #ffffff !important;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-custom .nav-link:hover {
+            color: #ffffff !important;
+            border-radius: 6px;
+        }
+
+        /* Контейнер сетки: 3 блока в ряд на компьютере */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px 30px;
+        }
+
+        /* Один блок (карточка) */
+        .card {
+            background-color: white;
+            padding: 12px;
+            border-radius: 6px;
+            box-shadow: 0 6px 20px var(--shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .card-header {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 10px;
+            align-items: stretch;
+        }
+
+        .card-title {
+            background-color: #d0d0d0;
+            padding: 10px 14px;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center; /* центрирует по горизонтали */
+            text-align: center; /* центрирует, если 2 строки */
+            color: #222;
+        }
+
+        /* Оранжевый квадрат с белым значком видео */
+        .video-link {
+            background-color: var(--accent);
+            width: 48px;
+            height: 48px;
+            aspect-ratio: 1 / 1;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .video-link:hover {
+            background-color: #b45309;
+            transform: scale(1.04);
+        }
+
+        .video-link svg {
+            width: 24px;
+            height: 24px;
+            fill: currentColor;
+        }
+
+        .card-body {
+            display: grid;
+            grid-template-columns: 1fr 2.5fr;
+            gap: 10px;
+        }
+
+        .small-photos {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .photo-box {
+            background-color: #d0d0d0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        /* Лого и кубки: целиком без обрезки */
+        .photo-small {
+            aspect-ratio: 1 / 1;
+            background-color: #ffffff;
+            padding: 4px;
+        }
+
+        .photo-small img {
+            object-fit: contain;
+        }
+
+        /* Большое фото: как было */
+        .photo-large {
+            height: 100%;
+            min-height: 180px;
+        }
+
+        .photo-large img {
+            object-fit: cover;
+        }
+
+        /* Светло-золотая подсветка за пределами блока */
+        .card.glow {
+            box-shadow: 0 0 18px 4px rgba(255, 224, 130, 0.95),
+            0 0 42px 10px rgba(255, 213, 79, 0.7),
+            0 0 80px 18px rgba(255, 224, 130, 0.4);
+        }
+
+        @media (max-width: 1024px) {
+            .grid-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar-custom {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <a href="../../index.html" class="nav-link">HOME</a>
+</nav>
+
+<div class="grid-container">
+
+    <!-- Блок 1 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">COMMUNITY SHIELD 2026</div>
+            <a href="https://youtu.be/IsMhKcBLVDs?si=xV6VF8Sa9QrGLx9" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Arsenal.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/CommunityShield.png"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/arsenalCommunity2026.jpg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 2 -->
+    <div class="card glow ">
+        <div class="card-header">
+            <div class="card-title" style="background-color: #b91c1c; color: #ffffff;">ENGLAND PREMIER LEAGUE 2025/26
+            </div>
+            <a href="https://youtu.be/44Z553 TIgOo?Si=06M_1U ayunCzDX1" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Arsenal.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/EPL.jpg"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/arsenalEPL2026.avif"></div>
+        </div>
+    </div>
+
+    <!-- Блок 3 -->
+    <div class="card glow">
+        <div class="card-header">
+            <div class="card-title" style="background-color: #b91c1c; color: #ffffff;">ENGLAND PREMIER LEAGUE 2024/25
+            </div>
+            <a href="https://youtu.be/hFv_K8kbL94?Sİ=MNli4eNIQV8n|U2A" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Liverpool.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/EPL.jpg"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/liverpool2025.jpeg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 4 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">COMMUNITY SHIELD 2023</div>
+            <a href="https://youtu.be/SY-1MNwZH9w?si=picp1YmK8LfBX6ZX" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Arsenal.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/CommunityShield.png"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/arsenalCommunity2023.webp"></div>
+        </div>
+    </div>
+
+    <!-- Блок 5 -->
+    <div class="card glow">
+        <div class="card-header">
+            <div class="card-title" style="background-color: #0c85b5; color: #ffffff;">WORLD CUP 2022</div>
+            <a href="https://youtu.be/iR01UxudMnw?si=RX4Y5VOfZsdnBeOb" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Argentina.svg"></div>
+                <div class="photo-box photo-small"><img src="trophies/WorldCup.jpeg"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/argentina2022.jpeg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 6 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">COMMUNITY SHIELD 2022</div>
+            <a href="https://youtu.be/FID7tyMDbuk?si=2R96uQAtqmFFWqZG" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Liverpool.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/CommunityShield.png"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/liverpoolCommunity2022.jpg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 7 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">FA CUP 2021/22</div>
+            <a href="https://youtu.be/n4N2tkhaMBg?si=YfOHQfuAqY2mPSSt" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Liverpool.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/FACup.jpg"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/liverpoolFACup2022.jpeg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 8 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">CARABAO CUP 2021/22</div>
+            <a href="https://youtu.be/IPAdAxyXmyO?si=xTXBSblwR_OTk2G5" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Liverpool.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/CarabaoCup.png"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/liverpoolCarabao2022.jpg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 9 -->
+    <div class="card glow">
+        <div class="card-header">
+            <div class="card-title" style="background-color: #b91c1c; color: #ffffff;">LALIGA 2020/21</div>
+            <a href="https://youtu.be/18cVnpr_vS8?si=S79crpH_zhjHRnzS" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Atletico.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/LaLiga.webp"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/atletico2021.webp"></div>
+        </div>
+    </div>
+
+    <!-- Блок 10 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">COMMUNITY SHIELD 2020</div>
+            <a href="https://youtu.be/apdbgEivE6k?si=cEytLRRmPe5wlA2a" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Arsenal.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/CommunityShield.png"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/arsenalCommunity2021.jpeg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 11 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">FA CUP 2019/20</div>
+            <a href="https://youtu.be/1B6Fy6sLt-0?si=8QVLDHeCnlQAAhcS" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Arsenal.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/FACup.jpg"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/arsenalFACup2020.jpeg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 12 -->
+    <div class="card glow">
+        <div class="card-header">
+            <div class="card-title" style="background-color: #b91c1c; color: #ffffff;">ENGLAND PREMIER LEAGUE 2020</div>
+            <a href="https://youtu.be/FCmiuFueU5w?si=Cwy1wOJlomPs/1WH" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Liverpool.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/EPL.jpg"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/liverpool2020EPL.jpg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 13 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">UEFA SUPERCUP 2020</div>
+            <a href="https://youtu.be/XiRh_pYTQ1s?si=UWr5IXVMd6SBVxZ7" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Liverpool.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/UEFASupercup.webp"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/liverpool2020UEFASupercup.webp"></div>
+        </div>
+    </div>
+
+    <!-- Блок 14 -->
+    <div class="card glow">
+        <div class="card-header">
+            <div class="card-title" style="background-color: #b91c1c; color: #ffffff;">UEFA CHAMPIONS LEAGUE 2019</div>
+            <a href="https://youtu.be/iOSDhEeKsDY?si=ib7D4cxExQkjof49" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Liverpool.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/UCL.png"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/liverpool2019UCL.jpg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 15 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">UEFA SUPERCUP 2018</div>
+            <a href="https://youtu.be/dd4lrw_skrA?si=ZjBBP4HLcvdS6jEi" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Atletico.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/UEFASupercup.webp"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/atletico2018UEFASupercup.jpg"></div>
+        </div>
+    </div>
+
+    <!-- Блок 16 -->
+    <div class="card">
+        <div class="card-header">
+            <div class="card-title">UEFA EUROPA LEAGUE 2018</div>
+            <a href="https://youtu.be/e_LCc66rQ11?si=Govl-U8IBL1XrbG9" target="_blank" class="video-link" aria-label="Смотреть видео">
+                <svg viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                </svg>
+            </a>
+        </div>
+        <div class="card-body">
+            <div class="small-photos">
+                <div class="photo-box photo-small"><img src="images/Atletico.png"></div>
+                <div class="photo-box photo-small"><img src="trophies/UEL.png"></div>
+            </div>
+            <div class="photo-box photo-large"><img src="teams/atletico2018UEL.avif"></div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
